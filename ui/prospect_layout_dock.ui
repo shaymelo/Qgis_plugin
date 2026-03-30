@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProspectLayoutDockWidget</class>
+ <widget class="QDockWidget" name="ProspectLayoutDockWidget">
+  <property name="windowTitle">
+   <string>Prospect Layout</string>
+  </property>
+  <widget class="QWidget" name="dockWidgetContents">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>4</number>
+    </property>
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>6</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+
+    <!-- ====== Scroll Area ====== -->
+    <item>
+     <widget class="QScrollArea" name="scrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="scrollAreaContents">
+       <layout class="QVBoxLayout" name="scrollLayout">
+        <property name="spacing">
+         <number>6</number>
+        </property>
+
+        <!-- ====== Site Inputs ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpSite">
+          <property name="title">
+           <string>Site Inputs</string>
+          </property>
+          <layout class="QFormLayout" name="formSite">
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblLayer">
+             <property name="text"><string>Boundary Layer:</string></property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QgsMapLayerComboBox" name="cmbLayer"/>
+           </item>
+           <item row="1" column="0" colspan="2">
+            <widget class="QCheckBox" name="chkSelected">
+             <property name="text"><string>Use selected features only</string></property>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="2">
+            <widget class="QCheckBox" name="chkSkipSetback">
+             <property name="text"><string>Input is already buildable area (skip setbacks)</string></property>
+             <property name="checked"><bool>false</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Setbacks ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpSetbacks">
+          <property name="title">
+           <string>Setbacks</string>
+          </property>
+          <layout class="QFormLayout" name="formSetbacks">
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblSetbackBoundary">
+             <property name="text"><string>Boundary (m):</string></property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QDoubleSpinBox" name="spnSetbackBoundary">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>500.0</double></property>
+             <property name="singleStep"><double>1.0</double></property>
+             <property name="value"><double>20.0</double></property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="lblSetbackRoad">
+             <property name="text"><string>Internal Road (m):</string></property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="spnSetbackRoad">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>200.0</double></property>
+             <property name="singleStep"><double>1.0</double></property>
+             <property name="value"><double>5.0</double></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Panel Configuration ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpPanel">
+          <property name="title">
+           <string>Panel Configuration</string>
+          </property>
+          <layout class="QFormLayout" name="formPanel">
+           <item row="0" column="0">
+            <widget class="QLabel"><property name="text"><string>Width (m):</string></property></widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QDoubleSpinBox" name="spnPanelWidth">
+             <property name="minimum"><double>0.1</double></property>
+             <property name="maximum"><double>5.0</double></property>
+             <property name="singleStep"><double>0.001</double></property>
+             <property name="decimals"><number>3</number></property>
+             <property name="value"><double>1.134</double></property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel"><property name="text"><string>Height (m):</string></property></widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="spnPanelHeight">
+             <property name="minimum"><double>0.1</double></property>
+             <property name="maximum"><double>5.0</double></property>
+             <property name="singleStep"><double>0.001</double></property>
+             <property name="decimals"><number>3</number></property>
+             <property name="value"><double>2.278</double></property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel"><property name="text"><string>Orientation:</string></property></widget>
+           </item>
+           <item row="2" column="1">
+            <layout class="QHBoxLayout">
+             <item>
+              <widget class="QRadioButton" name="rdoPortrait">
+               <property name="text"><string>Portrait</string></property>
+               <property name="checked"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="rdoLandscape">
+               <property name="text"><string>Landscape</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel"><property name="text"><string>Tilt (°):</string></property></widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QDoubleSpinBox" name="spnTilt">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>90.0</double></property>
+             <property name="singleStep"><double>1.0</double></property>
+             <property name="value"><double>25.0</double></property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel"><property name="text"><string>Panel Power (Wp):</string></property></widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QDoubleSpinBox" name="spnPanelPower">
+             <property name="minimum"><double>1.0</double></property>
+             <property name="maximum"><double>10000.0</double></property>
+             <property name="singleStep"><double>10.0</double></property>
+             <property name="value"><double>570.0</double></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Layout Configuration ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpLayout">
+          <property name="title">
+           <string>Layout Configuration</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout">
+           <item row="0" column="0">
+            <widget class="QLabel"><property name="text"><string>Azimuth (°):</string></property></widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QDoubleSpinBox" name="spnAzimuth">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>360.0</double></property>
+             <property name="singleStep"><double>1.0</double></property>
+             <property name="value"><double>180.0</double></property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel"><property name="text"><string>Pitch Mode:</string></property></widget>
+           </item>
+           <item row="1" column="1">
+            <layout class="QHBoxLayout">
+             <item>
+              <widget class="QRadioButton" name="rdoGCR">
+               <property name="text"><string>GCR</string></property>
+               <property name="checked"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QRadioButton" name="rdoDirectPitch">
+               <property name="text"><string>Direct Pitch</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="lblGCR"><property name="text"><string>GCR:</string></property></widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QDoubleSpinBox" name="spnGCR">
+             <property name="minimum"><double>0.01</double></property>
+             <property name="maximum"><double>1.0</double></property>
+             <property name="singleStep"><double>0.01</double></property>
+             <property name="decimals"><number>2</number></property>
+             <property name="value"><double>0.40</double></property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="lblRowPitch"><property name="text"><string>Row Pitch (m):</string></property></widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QDoubleSpinBox" name="spnRowPitch">
+             <property name="minimum"><double>0.5</double></property>
+             <property name="maximum"><double>100.0</double></property>
+             <property name="singleStep"><double>0.1</double></property>
+             <property name="decimals"><number>2</number></property>
+             <property name="value"><double>7.0</double></property>
+             <property name="enabled"><bool>false</bool></property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel"><property name="text"><string>Modules/String:</string></property></widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QSpinBox" name="spnModulesPerString">
+             <property name="minimum"><number>1</number></property>
+             <property name="maximum"><number>100</number></property>
+             <property name="value"><number>28</number></property>
+            </widget>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel"><property name="text"><string>Strings/Table:</string></property></widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QSpinBox" name="spnStringsPerTable">
+             <property name="minimum"><number>1</number></property>
+             <property name="maximum"><number>20</number></property>
+             <property name="value"><number>2</number></property>
+            </widget>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel"><property name="text"><string>Table Gap (m):</string></property></widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QDoubleSpinBox" name="spnTableGap">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>50.0</double></property>
+             <property name="singleStep"><double>0.1</double></property>
+             <property name="decimals"><number>3</number></property>
+             <property name="value"><double>0.020</double></property>
+            </widget>
+           </item>
+           <item row="7" column="0">
+            <widget class="QLabel"><property name="text"><string>In-Row Gap (m):</string></property></widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QDoubleSpinBox" name="spnInrowGap">
+             <property name="minimum"><double>0.0</double></property>
+             <property name="maximum"><double>1.0</double></property>
+             <property name="singleStep"><double>0.001</double></property>
+             <property name="decimals"><number>3</number></property>
+             <property name="value"><double>0.020</double></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Electrical ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpElectrical">
+          <property name="title">
+           <string>Electrical</string>
+          </property>
+          <layout class="QFormLayout" name="formElectrical">
+           <item row="0" column="0">
+            <widget class="QLabel"><property name="text"><string>DC/AC Ratio:</string></property></widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QDoubleSpinBox" name="spnDCAC">
+             <property name="minimum"><double>0.5</double></property>
+             <property name="maximum"><double>3.0</double></property>
+             <property name="singleStep"><double>0.05</double></property>
+             <property name="decimals"><number>2</number></property>
+             <property name="value"><double>1.15</double></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Output Options ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpOutput">
+          <property name="title">
+           <string>Output Options</string>
+          </property>
+          <layout class="QVBoxLayout" name="vboxOutput">
+           <item>
+            <widget class="QCheckBox" name="chkOutputBuildable">
+             <property name="text"><string>Buildable area layer</string></property>
+             <property name="checked"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="chkOutputTables">
+             <property name="text"><string>Panel tables layer</string></property>
+             <property name="checked"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="chkOutputPanels">
+             <property name="text"><string>Individual panel footprints (slow on large sites)</string></property>
+             <property name="checked"><bool>false</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ====== Run Button ====== -->
+        <item>
+         <widget class="QPushButton" name="btnRun">
+          <property name="text"><string>RUN LAYOUT</string></property>
+          <property name="minimumHeight"><number>36</number></property>
+         </widget>
+        </item>
+
+        <!-- ====== Results ====== -->
+        <item>
+         <widget class="QGroupBox" name="grpResults">
+          <property name="title">
+           <string>Results</string>
+          </property>
+          <layout class="QFormLayout" name="formResults">
+           <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Buildable Area:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLabel" name="lblBuildableArea"><property name="text"><string>—</string></property></widget></item>
+           <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Total Panels:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QLabel" name="lblTotalPanels"><property name="text"><string>—</string></property></widget></item>
+           <item row="2" column="0"><widget class="QLabel"><property name="text"><string>DC Capacity:</string></property></widget></item>
+           <item row="2" column="1"><widget class="QLabel" name="lblDCCapacity"><property name="text"><string>—</string></property></widget></item>
+           <item row="3" column="0"><widget class="QLabel"><property name="text"><string>AC Capacity:</string></property></widget></item>
+           <item row="3" column="1"><widget class="QLabel" name="lblACCapacity"><property name="text"><string>—</string></property></widget></item>
+           <item row="4" column="0"><widget class="QLabel"><property name="text"><string>Effective GCR:</string></property></widget></item>
+           <item row="4" column="1"><widget class="QLabel" name="lblEffectiveGCR"><property name="text"><string>—</string></property></widget></item>
+           <item row="5" column="0"><widget class="QLabel"><property name="text"><string>Total Tables:</string></property></widget></item>
+           <item row="5" column="1"><widget class="QLabel" name="lblTotalTables"><property name="text"><string>—</string></property></widget></item>
+           <item row="6" column="0"><widget class="QLabel"><property name="text"><string>Total Rows:</string></property></widget></item>
+           <item row="6" column="1"><widget class="QLabel" name="lblTotalRows"><property name="text"><string>—</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- Spacer -->
+        <item>
+         <spacer>
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+         </spacer>
+        </item>
+
+       </layout>
+      </widget>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QgsMapLayerComboBox</class>
+   <extends>QComboBox</extends>
+   <header>qgis/qgsmaplayercombobox.h</header>
+  </customwidget>
+ </customwidgets>
+</ui>

@@ -1,0 +1,14 @@
+[general]
+name=Prospect Layout
+qgisMinimumVersion=3.16
+description=Solar PV site layout planning tool. Generates panel rows and tables within a buildable area polygon.
+version=0.1.0
+author=Shaymelo
+email=dev@shaymelo.com
+about=Replicates PVcase Prospect Layout core functionality. Select a loaded buildable-area polygon layer, configure panel and layout parameters, and generate row/table layouts with DC/AC capacity statistics.
+tags=solar,pv,layout,renewable energy,site planning,prospect
+category=Vector
+icon=icons/icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=False
